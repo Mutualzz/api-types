@@ -6,6 +6,8 @@ TypeScript types for the [Mutualzz bot API](https://docs.mutualzz.com): commands
 npm install @mutualzz/api-types
 ```
 
+For other languages there are smaller packages with the names, numbers and routes, but without types: [Rust](rust), [C#](csharp) and [C++](cpp).
+
 ## Usage
 
 ```ts
@@ -63,7 +65,7 @@ The API sends permissions and flags as text, since they can be too big for a nor
 
 ## Development
 
-A script writes `src/generated`. It reads the routes and events bots can use from the server, the bodies from `@mutualzz/validators`, the rest from `@mutualzz/types`, and the descriptions from the docs.
+A script writes `src/generated` and the files for Rust, C# and C++. All of them get their version from `package.json`. It reads the routes and events bots can use from the server, the bodies from `@mutualzz/validators`, the rest from `@mutualzz/types`, and the descriptions from the docs.
 
 ```sh
 pnpm -C packages/api-types generate

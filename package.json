@@ -33,7 +33,7 @@
     "generate": "tsx scripts/generate.ts",
     "check": "tsx scripts/generate.ts --check",
     "build": "pnpm typecheck && bunchee",
-    "test": "tsx --test tests/examples.test.ts",
+    "test": "tsx --test tests/examples.test.ts tests/languages.test.ts",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm check && pnpm build"
   },
