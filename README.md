@@ -6,9 +6,7 @@ TypeScript types for the [Mutualzz bot API](https://docs.mutualzz.com): commands
 npm install @mutualzz/api-types
 ```
 
-## Use it
-
-The import has the API version in it:
+## Usage
 
 ```ts
 import {
@@ -16,7 +14,7 @@ import {
   type RESTPostAPIChannelMessagesJSONBody,
   type RESTPostAPIChannelMessagesResult,
   Routes,
-} from "@mutualzz/api-types/v1";
+} from "@mutualzz/api-types";
 
 const sendMessage = async (
   channelId: string,
@@ -34,14 +32,14 @@ const sendMessage = async (
 };
 ```
 
-Check the event name of a gateway message, and TypeScript knows what is in `d`:
+Once you check the name of a gateway event, TypeScript knows the type of `d`:
 
 ```ts
 import {
   GatewayDispatchEvents,
   GatewayOpcodes,
   type GatewayReceivePayload,
-} from "@mutualzz/api-types/v1";
+} from "@mutualzz/api-types";
 
 const handle = (payload: GatewayReceivePayload) => {
   if (payload.op !== GatewayOpcodes.Dispatch) return;
@@ -61,11 +59,11 @@ const handle = (payload: GatewayReceivePayload) => {
 | `REST<Method>API…Result`   | What a route answers. `undefined` if it has no body |
 | `…Input`                   | One command, option, component or field you send    |
 
-Permissions and flags are text in the API because they can be too big for a normal number. Turn them into a `BigInt` before you compare them with `PermissionFlags`.
+The API sends permissions and flags as text, since they can be too big for a normal number. Convert them with `BigInt` before you compare them with `PermissionFlags`.
 
-## Work on this package
+## Development
 
-`src/generated` is written by a script. It reads the routes and events bots can use from the server, the bodies from `@mutualzz/validators`, the rest from `@mutualzz/types`, and the descriptions from the docs.
+A script writes `src/generated`. It reads the routes and events bots can use from the server, the bodies from `@mutualzz/validators`, the rest from `@mutualzz/types`, and the descriptions from the docs.
 
 ```sh
 pnpm -C packages/api-types generate
@@ -73,4 +71,4 @@ pnpm -C packages/api-types check
 pnpm -C packages/api-types test
 ```
 
-Run `generate` after you change something bots can see. `check` fails if you forgot. Only `src/gateway.ts` is written by hand.
+Run `generate` after you change something bots can see. `check` fails if the generated files are out of date. `src/gateway.ts` is written by hand.

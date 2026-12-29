@@ -58,6 +58,9 @@ const isParsedText = (schema: z.core.$ZodType) => {
   );
 };
 
+const mentions = (text = "", limit: string) =>
+  text.toLowerCase().includes(limit.slice(0, -1).toLowerCase());
+
 export const createBodyPrinter = (docs: Docs) => {
   const usedEnums = new Set<string>();
   const declarations = new Map<string, string>();
@@ -74,7 +77,11 @@ export const createBodyPrinter = (docs: Docs) => {
       ];
     if (isLimit(maximum)) return [`Up to ${maximum}${unit}.`];
     if (isLimit(minimum) && minimum !== 0)
-      return [`At least ${minimum}${unit}.`];
+      return [
+        minimum === 1 && unit === " entries"
+          ? "At least 1 entry."
+          : `At least ${minimum}${unit}.`,
+      ];
     return [];
   };
 
@@ -144,7 +151,7 @@ export const createBodyPrinter = (docs: Docs) => {
       const text = texts[name] ?? readText(name, field);
       const comment = toComment([
         ...(text ? [text] : []),
-        ...readLimits(field),
+        ...readLimits(field).filter((limit) => !mentions(text, limit)),
         ...readDefault(field),
       ]);
       const isOptional =

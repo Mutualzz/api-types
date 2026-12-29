@@ -79,7 +79,7 @@ describe("the types match the examples in the docs", () => {
         join(DOCS_ROOT, `examples/${file}.ts`),
         "utf8",
       )
-        .replaceAll('"@mutualzz/types"', '"../src/v1.ts"')
+        .replaceAll('"@mutualzz/types"', '"../src/index.ts"')
         .replace(/export const (\w+) =/g, (text, name: string) => {
           const type = examples.get(`${file}.${name}`);
           if (!type) return text;
@@ -88,14 +88,14 @@ describe("the types match the examples in the docs", () => {
         });
       assert.ok(used.size > 0, "No example is used on a page");
       const errors = compile(
-        `import type { ${[...used].join(", ")} } from "../src/v1.ts";\n${source}`,
+        `import type { ${[...used].join(", ")} } from "../src/index.ts";\n${source}`,
       );
       assert.deepEqual(errors, []);
     });
 
   test("a wrong body is refused", () => {
     const errors = compile(
-      `import type { RESTPostAPIChannelMessagesJSONBody } from "../src/v1.ts";
+      `import type { RESTPostAPIChannelMessagesJSONBody } from "../src/index.ts";
       export const wrong: RESTPostAPIChannelMessagesJSONBody = { content: 5 };`,
     );
     assert.equal(errors.length, 1);
@@ -103,7 +103,7 @@ describe("the types match the examples in the docs", () => {
 
   test("checking the event name tells you what is in it", () => {
     const errors = compile(
-      `import { type GatewayReceivePayload, GatewayDispatchEvents, GatewayOpcodes, InteractionType } from "../src/v1.ts";
+      `import { type GatewayReceivePayload, GatewayDispatchEvents, GatewayOpcodes, InteractionType } from "../src/index.ts";
       export const read = (payload: GatewayReceivePayload): string | undefined => {
         if (payload.op !== GatewayOpcodes.Dispatch) return;
         if (payload.t === GatewayDispatchEvents.MessageCreate) return payload.d.authorId;

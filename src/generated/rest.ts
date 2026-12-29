@@ -473,7 +473,7 @@ export interface CommandChannelOptionInput {
   /**
    * Show only these kinds of channels. Leave it out to show all of them.
    *
-   * At least 1 entries.
+   * At least 1 entry.
    */
   channelTypes?: (
     | ChannelType.Text
@@ -1016,7 +1016,7 @@ export interface MessageChannelMenuInput {
   /**
    * Show only these kinds of channels. Leave it out to show all of them.
    *
-   * At least 1 entries.
+   * At least 1 entry.
    */
   channelTypes?: (
     | ChannelType.Text
@@ -1361,7 +1361,7 @@ export interface ModalChannelMenuInput {
   /**
    * Show only these kinds of channels. Leave it out to show all of them.
    *
-   * At least 1 entries.
+   * At least 1 entry.
    */
   channelTypes?: (
     | ChannelType.Text
@@ -1775,17 +1775,9 @@ export interface RESTPutAPICurrentUserProfileJSONBody {
    * Up to 2048 characters.
    */
   banner?: string | null;
-  /**
-   * The text about your bot, up to 512 characters. [Formatting](https://docs.mutualzz.com/messages/#formatting) works here.
-   *
-   * Up to 512 characters.
-   */
+  /** The text about your bot, up to 512 characters. [Formatting](https://docs.mutualzz.com/messages/#formatting) works here. */
   bio?: string | null;
-  /**
-   * Up to 32 characters.
-   *
-   * Up to 32 characters.
-   */
+  /** Up to 32 characters. */
   pronouns?: string | null;
 }
 
