@@ -1,0 +1,47 @@
+{
+  "name": "@mutualzz/api-types",
+  "version": "0.1.0",
+  "description": "TypeScript types for the Mutualzz bot API",
+  "license": "MIT",
+  "homepage": "https://docs.mutualzz.com",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./v1": {
+      "import": {
+        "types": "./dist/v1.d.ts",
+        "default": "./dist/v1.js"
+      },
+      "require": {
+        "types": "./dist/v1.d.cts",
+        "default": "./dist/v1.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "generate": "tsx scripts/generate.ts",
+    "check": "tsx scripts/generate.ts --check",
+    "build": "pnpm typecheck && bunchee",
+    "test": "tsx --test tests/examples.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm check && pnpm build"
+  },
+  "devDependencies": {
+    "@mutualzz/bitfield": "workspace:*",
+    "@mutualzz/i18n": "workspace:*",
+    "@mutualzz/types": "workspace:*",
+    "@mutualzz/validators": "workspace:*",
+    "@types/node": "^25.9.1",
+    "bunchee": "^6.10.0",
+    "prettier": "^3.8.3",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.3",
+    "zod": "^4.4.3"
+  }
+}
