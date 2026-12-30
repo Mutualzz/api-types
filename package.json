@@ -1,6 +1,6 @@
 {
   "name": "@mutualzz/api-types",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript types for the Mutualzz bot API",
   "license": "MIT",
   "homepage": "https://docs.mutualzz.com",

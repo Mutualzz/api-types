@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(mutualzz-api-types VERSION 0.1.0 LANGUAGES CXX)
+project(mutualzz-api-types VERSION 0.2.0 LANGUAGES CXX)
 
 add_library(mutualzz-api-types INTERFACE)
 add_library(mutualzz::api-types ALIAS mutualzz-api-types)

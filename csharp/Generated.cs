@@ -22,6 +22,7 @@ public static class ApiConstants
     public const int MaxModalFiles = 10;
     public const int MaxModalValueLength = 4000;
     public const int MaxOverflowItems = 8;
+    public const int MaxUserAppFollowUps = 5;
     public static readonly IReadOnlyList<string> CommandLocales =
         ["en", "es", "pt-BR", "fr", "de", "ja", "ko", "it", "nl", "pl", "ru", "zh-CN", "zh-TW", "ar", "tr", "sv", "uk"];
     public static readonly IReadOnlyList<string> CosmeticKinds =
@@ -69,6 +70,12 @@ public enum ApplicationCommandType
     Slash = 0,
     User = 1,
     Message = 2,
+}
+
+public enum ApplicationIntegrationType
+{
+    SpaceInstall = 0,
+    UserInstall = 1,
 }
 
 public enum AutoModTriggerType
@@ -144,6 +151,12 @@ public enum ForumSortOrder
 {
     LatestActivity = 0,
     CreationDate = 1,
+}
+
+public enum InteractionContextType
+{
+    Space = 0,
+    PrivateChannel = 2,
 }
 
 public enum InteractionType
@@ -295,6 +308,7 @@ public enum PermissionFlags : ulong
     UseExternalStickers = 1UL << 35,
     /// <summary>Use External Sounds: Allow members to play sounds from other spaces and their personal sounds.</summary>
     UseExternalSounds = 1UL << 36,
+    /// <summary>Use External Apps: Lets everyone see replies from apps that members added for themselves. When off, only the person who used the command sees them.</summary>
     UseExternalApps = 1UL << 37,
     /// <summary>Connect: Allow members to connect to voice channels</summary>
     Connect = 1UL << 38,

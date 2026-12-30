@@ -71,6 +71,7 @@ export const PermissionFlags = {
   UseExternalStickers: 1n << 35n,
   /** **Use External Sounds**: Allow members to play sounds from other spaces and their personal sounds. */
   UseExternalSounds: 1n << 36n,
+  /** **Use External Apps**: Lets everyone see replies from apps that members added for themselves. When off, only the person who used the command sees them. */
   UseExternalApps: 1n << 37n,
   /** **Connect**: Allow members to connect to voice channels */
   Connect: 1n << 38n,

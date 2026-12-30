@@ -45,6 +45,8 @@ inline constexpr int MAX_MODAL_VALUE_LENGTH = 4000;
 
 inline constexpr int MAX_OVERFLOW_ITEMS = 8;
 
+inline constexpr int MAX_USER_APP_FOLLOW_UPS = 5;
+
 inline constexpr std::array<std::string_view, 17> COMMAND_LOCALES = {
     "en", "es", "pt-BR", "fr", "de", "ja", "ko", "it", "nl", "pl", "ru", "zh-CN", "zh-TW", "ar", "tr", "sv", "uk"};
 
@@ -99,6 +101,11 @@ enum class ApplicationCommandType : int {
   Slash = 0,
   User = 1,
   Message = 2,
+};
+
+enum class ApplicationIntegrationType : int {
+  SpaceInstall = 0,
+  UserInstall = 1,
 };
 
 enum class AutoModTriggerType : int {
@@ -166,6 +173,11 @@ enum class ForumLayout : int {
 enum class ForumSortOrder : int {
   LatestActivity = 0,
   CreationDate = 1,
+};
+
+enum class InteractionContextType : int {
+  Space = 0,
+  PrivateChannel = 2,
 };
 
 enum class InteractionType : int {
@@ -307,6 +319,7 @@ enum class PermissionFlags : std::uint64_t {
   UseExternalStickers = 1ULL << 35,
   /// **Use External Sounds**: Allow members to play sounds from other spaces and their personal sounds.
   UseExternalSounds = 1ULL << 36,
+  /// **Use External Apps**: Lets everyone see replies from apps that members added for themselves. When off, only the person who used the command sees them.
   UseExternalApps = 1ULL << 37,
   /// **Connect**: Allow members to connect to voice channels
   Connect = 1ULL << 38,

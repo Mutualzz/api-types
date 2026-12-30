@@ -6,7 +6,7 @@ Names, numbers and routes of the [Mutualzz bot API](https://docs.mutualzz.com) f
 include(FetchContent)
 FetchContent_Declare(
   mutualzz-api-types
-  URL https://git.mutualzz.com/mutualzz/mutualzz/releases/download/api-types-v0.1.0/mutualzz-api-types-cpp-0.1.0.tar.gz)
+  URL https://git.mutualzz.com/mutualzz/mutualzz/releases/download/api-types-v0.2.0/mutualzz-api-types-cpp-0.2.0.tar.gz)
 FetchContent_MakeAvailable(mutualzz-api-types)
 
 target_link_libraries(bot PRIVATE mutualzz::api-types)

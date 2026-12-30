@@ -9,7 +9,9 @@ export interface APIApplicationBot {
   applicationId: Snowflake;
   flags: string;
   defaultPermissions: string;
+  integrationTypes: ApplicationIntegrationType[];
   spaceLimit: number;
+  userLimit: number;
 }
 
 export interface APIApplicationCommand extends LocalizableText {
@@ -24,6 +26,8 @@ export interface APIApplicationCommand extends LocalizableText {
   nsfw: boolean;
   confirm: boolean;
   cooldown: number;
+  integrationTypes: ApplicationIntegrationType[] | null;
+  contexts: InteractionContextType[] | null;
 }
 
 export interface APIApplicationCommandChoice<
@@ -410,6 +414,7 @@ export interface APIMessage {
   pinnedByUser?: APIUser | null;
   thread?: APIMessageThreadSummary | null;
   interaction?: APIMessageInteraction | null;
+  authorizingIntegrationOwners?: AuthorizingIntegrationOwners | null;
   components?: APIComponentRow[];
 }
 
@@ -929,7 +934,16 @@ export enum ApplicationCommandType {
   Message = 2,
 }
 
+export enum ApplicationIntegrationType {
+  SpaceInstall = 0,
+  UserInstall = 1,
+}
+
 export type AttachmentNsfwStatus = "pending" | "review" | "removed";
+
+export type AuthorizingIntegrationOwners = Partial<
+  Record<ApplicationIntegrationType, Snowflake>
+>;
 
 export type AutoModContentSource =
   | "message"
@@ -1155,9 +1169,16 @@ interface InteractionBase {
   id: Snowflake;
   applicationId: Snowflake;
   token: string;
-  spaceId: Snowflake;
+  spaceId: Snowflake | null;
   channelId: Snowflake;
   user: APIUser;
+  context: InteractionContextType;
+  authorizingIntegrationOwners: AuthorizingIntegrationOwners;
+}
+
+export enum InteractionContextType {
+  Space = 0,
+  PrivateChannel = 2,
 }
 
 interface InteractionOptionBase {
@@ -1219,6 +1240,8 @@ export const MAX_MODAL_FILES = 10;
 export const MAX_MODAL_VALUE_LENGTH = 4000;
 
 export const MAX_OVERFLOW_ITEMS = 8;
+
+export const MAX_USER_APP_FOLLOW_UPS = 5;
 
 export type MentionType = "user" | "role" | "everyone" | "here";
 

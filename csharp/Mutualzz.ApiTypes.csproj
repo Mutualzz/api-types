@@ -6,7 +6,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <PackageId>Mutualzz.ApiTypes</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Mutualzz</Authors>
     <Description>Names, numbers and routes of the Mutualzz bot API</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

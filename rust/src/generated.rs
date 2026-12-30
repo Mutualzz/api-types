@@ -40,6 +40,8 @@ pub const MAX_MODAL_VALUE_LENGTH: usize = 4000;
 
 pub const MAX_OVERFLOW_ITEMS: usize = 8;
 
+pub const MAX_USER_APP_FOLLOW_UPS: usize = 5;
+
 pub const COMMAND_LOCALES: &[&str] = &["en", "es", "pt-BR", "fr", "de", "ja", "ko", "it", "nl", "pl", "ru", "zh-CN", "zh-TW", "ar", "tr", "sv", "uk"];
 
 pub const COSMETIC_KINDS: &[&str] = &["decoration", "nameplate", "profileEffect", "profileFrame"];
@@ -86,6 +88,13 @@ number_enum! {
         Slash = 0,
         User = 1,
         Message = 2,
+    }
+}
+
+number_enum! {
+    pub enum ApplicationIntegrationType {
+        SpaceInstall = 0,
+        UserInstall = 1,
     }
 }
 
@@ -169,6 +178,13 @@ number_enum! {
     pub enum ForumSortOrder {
         LatestActivity = 0,
         CreationDate = 1,
+    }
+}
+
+number_enum! {
+    pub enum InteractionContextType {
+        Space = 0,
+        PrivateChannel = 2,
     }
 }
 
@@ -328,6 +344,7 @@ bitflags! {
         const USE_EXTERNAL_STICKERS = 1 << 35;
         /// **Use External Sounds**: Allow members to play sounds from other spaces and their personal sounds.
         const USE_EXTERNAL_SOUNDS = 1 << 36;
+        /// **Use External Apps**: Lets everyone see replies from apps that members added for themselves. When off, only the person who used the command sees them.
         const USE_EXTERNAL_APPS = 1 << 37;
         /// **Connect**: Allow members to connect to voice channels
         const CONNECT = 1 << 38;

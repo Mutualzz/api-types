@@ -16,11 +16,13 @@ import type {
   APIUserProfile,
   ApplicationCommandOptionType,
   ApplicationCommandType,
+  ApplicationIntegrationType,
   ButtonStyle,
   ChannelType,
   CommandLocale,
   ComponentType,
   DatePickerStyle,
+  InteractionContextType,
   ModalFieldStyle,
   OverflowItemStyle,
 } from "./payloads";
@@ -205,6 +207,29 @@ export interface CommandInput {
    * @defaultValue 0
    */
   cooldown?: number;
+  /**
+   * Whether the command works for spaces that added your app, for users who added it for themselves, or both. Leave it out to follow your app's settings. Only for commands that aren't limited to one space.
+   *
+   * At least 1 entry.
+   *
+   * @defaultValue null
+   */
+  integrationTypes?:
+    | (
+        | ApplicationIntegrationType.SpaceInstall
+        | ApplicationIntegrationType.UserInstall
+      )[]
+    | null;
+  /**
+   * Where people can use the command: in spaces, or in DMs and group DMs. Leave it out for everywhere. Only for commands that aren't limited to one space.
+   *
+   * At least 1 entry.
+   *
+   * @defaultValue null
+   */
+  contexts?:
+    | (InteractionContextType.Space | InteractionContextType.PrivateChannel)[]
+    | null;
 }
 
 export interface ContextCommandInput {
@@ -240,6 +265,29 @@ export interface ContextCommandInput {
    * @defaultValue 0
    */
   cooldown?: number;
+  /**
+   * Whether the command works for spaces that added your app, for users who added it for themselves, or both. Leave it out to follow your app's settings. Only for commands that aren't limited to one space.
+   *
+   * At least 1 entry.
+   *
+   * @defaultValue null
+   */
+  integrationTypes?:
+    | (
+        | ApplicationIntegrationType.SpaceInstall
+        | ApplicationIntegrationType.UserInstall
+      )[]
+    | null;
+  /**
+   * Where people can use the command: in spaces, or in DMs and group DMs. Leave it out for everywhere. Only for commands that aren't limited to one space.
+   *
+   * At least 1 entry.
+   *
+   * @defaultValue null
+   */
+  contexts?:
+    | (InteractionContextType.Space | InteractionContextType.PrivateChannel)[]
+    | null;
 }
 
 export interface CommandStringOptionInput {
@@ -2385,6 +2433,9 @@ export type RESTPostAPIInteractionRepliesResult =
 
 /** `PATCH /interactions/{token}/replies/{messageId}` */
 export type RESTPatchAPIInteractionReplyResult = APIMessage;
+
+/** `DELETE /interactions/{token}/replies/{messageId}` */
+export type RESTDeleteAPIInteractionReplyResult = undefined;
 
 /** `PATCH /interactions/{token}/message` */
 export type RESTPatchAPIInteractionMessageResult =
